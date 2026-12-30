@@ -101,7 +101,9 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           NOTES: |
-            A test version of **Donkey Kong Country Returns** (Wii) for PC. Plays from the title screen into World 1, with a crash now and then that is being looked into. Expect bugs.
+            **Donkey Kong Country Returns** (Wii) for PC. This is still a **release candidate (RC)**: you may run into bugs. Please report any problem in [Issues](https://github.com/mpolizel/DKCRWiiRecomp/issues), with what happened, where in the game, your graphics card and the log (how to find it is in the README).
+
+            Known issues: The game crashes now and then.
 
             Nothing of the game comes with it: it is built on your PC from your own copy (SF8E01), about 15 minutes the first time. How to play it is in the README.
 
