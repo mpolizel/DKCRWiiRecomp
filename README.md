@@ -29,8 +29,6 @@ reports are what gets them fixed. If anything goes wrong, please
 - the log, `game.log`: the **Logs** button in RecompLauncher, or the `logs` folder beside the
   game's folder.
 
-Known issues: The game crashes now and then.
-
 ## Playing
 
 **With RecompLauncher** (the easy way): add DKCRWiiRecomp in [RecompLauncher](https://recomplauncher.com),
@@ -55,6 +53,13 @@ their licences: `--dlss --accept-nvidia-license`, `--fsr --accept-amd-license`,
 
 Keyboard and mouse, any gamepad (as a Wii Remote and Nunchuk; one with motion sensors tilts and
 points), or a real Wii Remote. F2 opens the settings, F3 the fps counter, F12 takes a screenshot.
+
+## Your saves
+
+They are in the `nand` folder, beside `settings.toml`. Before the game writes over a save, the save
+as it was is copied into the `saves` folder there, in a folder named as the save: once each time you
+play (and each hour of a long session), the newest ten. To go back to one, close the game, copy the
+backup over the save of that name in `nand/title/00010000/53463845/data`, and give it the save's name.
 
 ## Licence
 

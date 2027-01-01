@@ -10,6 +10,13 @@ sb4_host::os_hooks!(save_context: orig_fn_804b3190, init_context: orig_fn_804b33
 
 // The Wii Remotes: Galaxy 2's KPAD (channels of 1672 bytes, records of 240).
 sb4_host::pad_hooks!(probe: orig_fn_804cae80, get_info_async: orig_fn_804cb200, control_motor: orig_fn_804cb420);
+sb4_host::speaker_hooks!(
+    control: orig_fn_804cbc80,
+    is_enabled: orig_fn_804cbc30,
+    can_send: orig_fn_804cd450,
+    send: orig_fn_804cd4e0,
+    encode: orig_fn_805163c4,
+);
 
 // Its controller manager reads a remote only once it has been told of one, through the connect
 // callback: on a Wii the system calls it when a remote comes (KPAD's sampling callback probes
@@ -21,7 +28,7 @@ unsafe extern "Rust" {
 
 #[unsafe(no_mangle)]
 pub fn hle_pad_update(c: &mut sb4_host::Cpu) {
-    for chan in 0..2 {
+    for chan in 0..4 {
         sb4_host::pad::announce_if_present(c, chan);
     }
     orig_fn_80386f60(c);
@@ -38,7 +45,7 @@ static PADS: sb4_host::pad::PadLibrary = sb4_host::pad::PadLibrary {
     motor_enabled: Some(0x8061_fa78),
     remote_idle: Some(0x8061_f9dc),
     nunchuk: true,
-    speaker: None,
+    speaker: Some(sb4_host::pad::Speaker { volume: 0x8061_fa77 }),
     wheel: false,
 };
 
